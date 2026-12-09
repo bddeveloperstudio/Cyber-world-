@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Securai Lab | Cyber & Coding Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <div id="headAdsenseContainer"></div>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-box">🛡️</div>
+      <div>Securai Lab</div>
+    </div>
+    <nav class="nav" id="dynamicNav">
+      <button class="nav-btn active" data-page="home">Dashboard</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="bodyAdsenseTop" class="adsense-slot"></div>
+
+    <section id="homePage">
+      <div class="grid-4">
+        <div class="card">
+          <div class="muted">Active Labs</div>
+          <div class="stat-num" style="color: var(--teal);">24</div>
+          <div class="muted" style="color: var(--teal);">Cyber & Coding Tracks</div>
+        </div>
+        <div class="card">
+          <div class="muted">Hard Challenges</div>
+          <div class="stat-num" style="color: var(--rose);">12</div>
+          <div class="muted" style="color: var(--rose);">Level-Based Tasks</div>
+        </div>
+        <div class="card">
+          <div class="muted">Approved Modules</div>
+          <div class="stat-num" id="approvedCount" style="color: var(--cyan);">0</div>
+          <div class="muted" style="color: var(--cyan);">Active Target Zones</div>
+        </div>
+        <div class="card">
+          <div class="muted">Custom Pages</div>
+          <div class="stat-num" id="customPageCount" style="color: var(--amber);">0</div>
+          <div class="muted" style="color: var(--amber);">Published Tools & Views</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lab & Tools Target Zone</h3>
+          <p class="muted" style="margin-top: 4px;">Approved repository files render inside their designated target zone.</p>
+          <div id="target-lab-zone" class="zone-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>Future & Coding Target Zone</h3>
+          <p class="muted" style="margin-top: 4px;">Additional approved modules and utilities load here.</p>
+          <div id="target-tools-zone" class="zone-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="customPageView" class="custom-stage" style="display: none;"></section>
+
+    <div id="bodyAdsenseBottom" class="adsense-slot"></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
