@@ -1,0 +1,63 @@
+:root {
+  --bg: #070d16;
+  --panel: #0d1726;
+  --panel-2: #122034;
+  --text: #eef6ff;
+  --muted: #8fa3bf;
+  --teal: #14b8a6;
+  --cyan: #22d3ee;
+  --purple: #8b5cf6;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --border: rgba(148, 163, 184, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+
+body {
+  background: radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.12), transparent 40%), var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+  padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-box {
+  width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(20, 184, 166, 0.16); border: 1px solid rgba(20, 184, 166, 0.45); color: var(--teal);
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-btn {
+  background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+  padding: 7px 13px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.86rem;
+}
+.nav-btn.active { background: rgba(20, 184, 166, 0.18); color: var(--teal); border-color: var(--teal); }
+
+.wrap { max-width: 1240px; margin: 18px auto; padding: 0 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
+
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+}
+.stat-num { font-size: 1.65rem; font-weight: 800; margin: 6px 0 4px; }
+.muted { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+
+.zone-box {
+  margin-top: 12px; padding: 12px; border-radius: 10px;
+  background: var(--panel-2); border: 1px dashed rgba(34, 211, 238, 0.35);
+}
+
+.custom-stage { margin-top: 14px; }
+.adsense-slot { margin: 14px 0; min-height: 10px; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; }
+  .stat-num { font-size: 1.35rem; }
+}
