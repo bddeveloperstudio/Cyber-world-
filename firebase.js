@@ -1,5 +1,4 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -28,10 +27,8 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const siteControlRef = doc(db, "system_config", "site_control");
 
 function isGmail(v) {
@@ -53,8 +50,12 @@ export async function loginWithGmail({ email, password, path, lang }) {
   try {
     cred = await signInWithEmailAndPassword(auth, clean, password);
   } catch (err) {
-    if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+    if (err.code === "auth/user-not-found") {
       cred = await createUserWithEmailAndPassword(auth, clean, password);
+    } else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+      throw new Error("এই Gmail-এর পাসওয়ার্ড ভুল অথবা অ্যাকাউন্ট যাচাই প্রয়োজন।");
+    } else if (err.code === "auth/operation-not-allowed") {
+      throw new Error("Firebase Console-এ Email/Password লগইন চালু করুন।");
     } else {
       throw err;
     }
@@ -80,6 +81,7 @@ export async function loginWithGmail({ email, password, path, lang }) {
     await setDoc(ref, profile);
     return profile;
   }
+
   return { usedQuestionIds: [], completedMilestones: [], completedTasks: [], ...snap.data() };
 }
 
@@ -87,7 +89,11 @@ export function watchAuth(cb) {
   return onAuthStateChanged(auth, async (u) => {
     if (!u) return cb(null);
     const snap = await getDoc(doc(db, "cyber_users", u.uid));
-    cb(snap.exists() ? { usedQuestionIds: [], completedMilestones: [], completedTasks: [], ...snap.data() } : { uid: u.uid });
+    cb(
+      snap.exists()
+        ? { usedQuestionIds: [], completedMilestones: [], completedTasks: [], ...snap.data() }
+        : { uid: u.uid }
+    );
   });
 }
 
@@ -144,4 +150,4 @@ export function watchSiteControl(cb) {
   });
 }
 
-export { app, auth, db, analytics };
+export { app, auth, db };
