@@ -128,7 +128,34 @@ export function watchGatewayConfig(callback) {
   });
 }
 
-// 5. Community Code/Project Posts (Text/Code only)
+// 5. Admin Security PIN Config (Stored in Firestore system_config/admin_security)
+const adminSecurityDocRef = doc(db, "system_config", "admin_security");
+const LOCAL_PIN_KEY = "bddev_admin_pin_v1";
+
+export async function loadAdminPin() {
+  try {
+    const snap = await getDoc(adminSecurityDocRef);
+    if (snap.exists() && snap.data().pin) {
+      localStorage.setItem(LOCAL_PIN_KEY, snap.data().pin);
+      return snap.data().pin;
+    }
+  } catch (err) {
+    console.warn("Firestore PIN read fallback:", err.message);
+  }
+  return localStorage.getItem(LOCAL_PIN_KEY) || "2026";
+}
+
+export async function saveAdminPin(newPin) {
+  const cleanPin = String(newPin).trim();
+  localStorage.setItem(LOCAL_PIN_KEY, cleanPin);
+  await setDoc(
+    adminSecurityDocRef,
+    { pin: cleanPin, updatedAt: serverTimestamp() },
+    { merge: true }
+  );
+}
+
+// 6. Community Code/Project Posts (Text/Code only)
 export async function publishCodePost(postData) {
   await addDoc(collection(db, "cyber_posts"), {
     ...postData,
@@ -143,7 +170,7 @@ export function watchCodePosts(callback) {
   });
 }
 
-// 6. Text-only Messages between Code Names
+// 7. Text-only Messages between Code Names
 export async function sendCyberMessage(msgData) {
   await addDoc(collection(db, "cyber_messages"), {
     ...msgData,
