@@ -15,7 +15,13 @@ const state = {
   level: 1,
   unlockedAdvance: false,
   activeFriend: "",
-  gateway: { paymentEnabled: true, activeGateway: "Bank Transfer", accounts: [] },
+  gateway: {
+    paymentEnabled: true,
+    activeGateway: "Bank Transfer",
+    accounts: [],
+    adUrl: "",
+    adCode: ""
+  },
   allMessages: []
 };
 
@@ -83,12 +89,14 @@ watchAuthUser((profile) => {
   }
 });
 
-// Live Gateway Config from Admin Repo
+// Live Gateway & Ad Config from Admin Repo
 watchGatewayConfig((cfg) => {
   state.gateway = {
     paymentEnabled: cfg.paymentEnabled !== false,
     activeGateway: cfg.activeGateway || "Gateway",
-    accounts: cfg.accounts || []
+    accounts: cfg.accounts || [],
+    adUrl: cfg.adUrl || "",
+    adCode: cfg.adCode || ""
   };
   renderUnlockSection();
 });
@@ -206,7 +214,7 @@ document.getElementById("runCmdBtn").addEventListener("click", () => {
     termOut.textContent += `[SIMULATED] Ports 80, 443 open.\n[REAL LOGIC] খোলা পোর্ট জানা মানে সার্ভিস চালু আছে; অপ্রয়োজনীয় পোর্ট বন্ধ রাখা ডিফেন্সের মূল ধাপ।\n`;
   } else if (cmd === "hash-crack") {
     if (!state.unlockedAdvance) {
-      termOut.textContent += `[LOCKED] অ্যাডভান্সড টুল আনলক করুন (গেটওয়ে পেমেন্ট বা অ্যাড ভিডিও দিয়ে)।\n`;
+      termOut.textContent += `[LOCKED] অ্যাডভান্সড টুল আনলক করুন (গেটওয়ে পেমেন্ট বা অ্যাড লিংক/কোড দিয়ে)।\n`;
     } else {
       termOut.textContent += `[SIMULATED] Sample hash matched: admin123\n[REAL LOGIC] সল্টেড হ্যাশিং ব্যবহার করলে প্রি-কম্পিউটেড টেবিল দিয়ে ক্র্যাক করা কঠিন হয়।\n`;
     }
@@ -310,7 +318,7 @@ document.getElementById("sendChatBtn").addEventListener("click", async () => {
   document.getElementById("chatMsgInput").value = "";
 });
 
-// Advance Unlock: Admin Gateway OR Ad Video
+// Advance Unlock: Admin Gateway OR Ad Link/Code
 function renderUnlockSection() {
   const area = document.getElementById("unlockModeArea");
   if (!area) return;
@@ -344,18 +352,30 @@ function renderUnlockSection() {
       renderUnlockSection();
     });
   } else {
+    const adLinkHtml = cfg.adUrl
+      ? `<p><a href="${cfg.adUrl}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">👉 অ্যাড লিংক খুলুন</a></p>`
+      : "";
+    const adCodeHtml = cfg.adCode
+      ? `<div class="post-card">${cfg.adCode}</div>`
+      : "";
+
     area.innerHTML = `
-      <p>বর্তমানে পেমেন্ট গেটওয়ে বন্ধ আছে। অ্যাড ভিডিও দেখে আনলক করুন:</p>
-      <button id="watchAdBtn" type="button">অ্যাড ভিডিও দেখুন</button>
+      <p>বর্তমানে পেমেন্ট গেটওয়ে বন্ধ আছে। অ্যাড দেখে/খুলে আনলক করুন:</p>
+      ${adLinkHtml}
+      ${adCodeHtml}
+      <button id="watchAdBtn" type="button">অ্যাড দেখা সম্পন্ন হলে আনলক করুন</button>
     `;
 
     document.getElementById("watchAdBtn").addEventListener("click", () => {
+      if (cfg.adUrl) {
+        window.open(cfg.adUrl, "_blank", "noopener,noreferrer");
+      }
       setTimeout(async () => {
         state.unlockedAdvance = true;
         if (state.user?.uid) {
           await updateUserProgress(state.user.uid, { unlockedAdvance: true });
         }
-        alert("অ্যাড ভিডিও সম্পন্ন! অ্যাডভান্সড ফিচার আনলক হয়েছে।");
+        alert("অ্যাড সম্পন্ন! অ্যাডভান্সড ফিচার আনলক হয়েছে।");
         renderUnlockSection();
       }, 1500);
     });
