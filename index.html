@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS SignalCraft • Security Lab &amp; Tools Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="jssc-remote-banner"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#dashboard" class="brand">
+        <span class="brand-badge">JS</span>
+        <span class="brand-text">
+          <strong>JS SignalCraft</strong>
+          <small>Owner: Zakir • Security Lab &amp; Tools Hub</small>
+        </span>
+      </a>
+
+      <nav class="topnav">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#modules">Modules</a>
+        <a href="#workspace">Workspace</a>
+      </nav>
+
+      <div class="top-meta">
+        <span class="sandbox-pill">Client-Side Sandbox • 100% Private</span>
+        <a href="index.html" class="back-btn">← Company Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboard" class="container main-wrap">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="tag-line">JS SIGNALCRAFT • SECURITY DIVISION</span>
+        <h1>Ethical Hacking Learning Lab</h1>
+        <p>
+          Hands-on cybersecurity utilities, interactive CTF challenges, link safety checks,
+          and reference sheets running locally in your browser.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-green" data-open-module="ctf">Start Lab →</button>
+          <button type="button" class="btn-ghost" data-open-module="inspector">Explore Tools</button>
+        </div>
+      </div>
+
+      <aside class="terminal-box" aria-label="Lab status terminal">
+        <div class="term-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <pre class="term-code">● status: LAB READY
+target: 192.168.1.100 | session: secure
+owner: Zakir • brand: JS SignalCraft
+run: signalcraft_lab --mode=modular</pre>
+      </aside>
+    </section>
+
+    <section id="modules" class="modules-section">
+      <div class="sec-head">
+        <h2>Main Training Modules</h2>
+        <p>Click any module card to load its tool inside the workspace below</p>
+      </div>
+
+      <div class="module-grid">
+        <article class="mod-card mod-green" data-open-module="ctf">
+          <div class="mod-top">
+            <span class="mod-icon">⚑</span>
+            <span class="mod-pill">CTF LAB</span>
+          </div>
+          <h3>Interactive CTF &amp; Security Challenge Lab</h3>
+          <p>Solve beginner challenges, decode clues, and verify flags safely.</p>
+          <div class="mod-foot">
+            <small>GREEN • LAB</small>
+            <button type="button" class="open-link">Open →</button>
+          </div>
+        </article>
+
+        <article class="mod-card mod-blue" data-open-module="inspector">
+          <div class="mod-top">
+            <span class="mod-icon">#</span>
+            <span class="mod-pill">PASSWORD &amp; HASH</span>
+          </div>
+          <h3>Web Security &amp; Header Inspector</h3>
+          <p>Check password strength, compute SHA-256 hashes, and encode/decode Base64.</p>
+          <div class="mod-foot">
+            <small>BLUE • UTILITY</small>
+            <button type="button" class="open-link">Open →</button>
+          </div>
+        </article>
+
+        <article class="mod-card mod-cyan" data-open-module="phishing">
+          <div class="mod-top">
+            <span class="mod-icon">✉</span>
+            <span class="mod-pill">PHISHING CHECK</span>
+          </div>
+          <h3>Cyber Threat &amp; Phishing Awareness Simulator</h3>
+          <p>Inspect suspicious URLs, subdomains, and common scam red flags.</p>
+          <div class="mod-foot">
+            <small>CYAN • SAFETY</small>
+            <button type="button" class="open-link">Open →</button>
+          </div>
+        </article>
+
+        <article class="mod-card mod-purple" data-open-module="roadmap">
+          <div class="mod-top">
+            <span class="mod-icon">☰</span>
+            <span class="mod-pill">CHEAT-SHEET</span>
+          </div>
+          <h3>Cyber Security Roadmap &amp; Cheat-Sheet Hub</h3>
+          <p>Quick reference cards for Linux commands, ports, and security basics.</p>
+          <div class="mod-foot">
+            <small>PURPLE • GUIDE</small>
+            <button type="button" class="open-link">Open →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-card">
+      <div class="workspace-head">
+        <div>
+          <span class="ws-badge" id="activeModuleBadge">ACTIVE MODULE: CTF LAB</span>
+          <h2 id="activeModuleTitle">Interactive CTF &amp; Security Challenge Lab</h2>
+        </div>
+        <div class="ws-tabs" id="moduleTabs">
+          <button type="button" class="ws-tab active" data-tab="ctf">CTF Lab</button>
+          <button type="button" class="ws-tab" data-tab="inspector">Password &amp; Hash</button>
+          <button type="button" class="ws-tab" data-tab="phishing">Phishing Check</button>
+          <button type="button" class="ws-tab" data-tab="roadmap">Cheat-Sheet</button>
+        </div>
+      </div>
+
+      <div id="toolMount" class="tool-mount"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 JS SignalCraft (Owner: Zakir). All Rights Reserved.</span>
+      <span id="jssc-remote-status">JS SignalCraft • Owner: Zakir • Sandbox Ready</span>
+    </div>
+  </footer>
+
+  <script type="module" src="lab-app.js"></script>
+  <script type="module" src="jssc-connector.js" data-site-id="signalcraft-security-lab"></script>
+</body>
+</html>
